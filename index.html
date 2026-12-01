@@ -6,12 +6,24 @@
         <link rel="stylesheet" href="styles.css">
         <style>.mySlides {display:none;}</style>
         <title>Coursework - FY6967329</title>
+        <script>
+            // Apply saved theme before the page is drawn (avoids a flash of light mode)
+            try {
+                if (localStorage.getItem("theme") === "dark") {
+                    document.documentElement.classList.add("dark-mode");
+                }
+            } catch (error) {}
+        </script>
         <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
     </head>
     <body>
         <div class="header">
             <img src="media/images/WebBanner.png" alt="Banner">
             <p><b>Critically evaluating online age assurance: child protection or privacy threat?</b></p>
+            <label class="theme-toggle">
+                <input type="checkbox" id="themeToggle">
+                Dark mode
+            </label>
         </div>
 
         <div id="heading"> <!-- Heading -->
@@ -191,17 +203,6 @@ Age assurance can only be justified when it is proportionate to the risk, techni
 
 
         <h3>Content below this point is not a part of the above article (excluding timestamp & word count) and will be removed at a later date.</h3>
-        <button id="colourButton">Click me to change colour</button>
-        <script>
-            var button = document.getElementById("colourButton");
-
-            function changeColour() {
-                randomColour = "#" + Math.floor(Math.random()*16777215).toString(16);
-                document.body.style.backgroundColor = randomColour;
-            }
-
-            button.addEventListener("click", changeColour);
-        </script>
 
         <div id="chart_div"></div>
         <script type="text/javascript">
@@ -220,6 +221,13 @@ Age assurance can only be justified when it is proportionate to the risk, techni
 
                 var options = {
                     title: "Lab H3 LO 3.2 Steps 1-5"
+                }
+
+                // Match chart colours to the current theme
+                if (document.documentElement.classList.contains("dark-mode")) {
+                    options.backgroundColor = "#121212";
+                    options.titleTextStyle = { color: "#e4e4e4" };
+                    options.legend = { textStyle: { color: "#e4e4e4" } };
                 }
 
                 var chart = new google.visualization.PieChart(document.getElementById("chart_div"));
@@ -322,5 +330,24 @@ Age assurance can only be justified when it is proportionate to the risk, techni
                 window.onload = displayTotalWordCount;
             </script>
         </div>
+        <!-- Light/dark mode toggle -->
+        <script>
+            var themeToggle = document.getElementById("themeToggle");
+            themeToggle.checked = document.documentElement.classList.contains("dark-mode");
+
+            themeToggle.addEventListener("change", function () {
+                document.documentElement.classList.toggle("dark-mode", themeToggle.checked);
+                document.body.style.backgroundColor = "";
+
+                try {
+                    localStorage.setItem("theme", themeToggle.checked ? "dark" : "light");
+                } catch (error) {}
+
+                // Redraw the chart in the new colours, if Google Charts has loaded
+                if (window.google && google.visualization && google.visualization.PieChart) {
+                    drawChart();
+                }
+            });
+        </script>
     </body>
 </html>
