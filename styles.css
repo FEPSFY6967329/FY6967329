@@ -454,3 +454,16 @@ html.dark-mode {
 .dark-mode #toc a[aria-current="true"] {
     background: #25364d;
 }
+
+/* banner: regular version when light mode is on, brightened version when dark mode is on */
+.banner-dark {
+    display: none;
+}
+
+.dark-mode .banner-light {
+    display: none;
+}
+
+.dark-mode .banner-dark {
+    display: inline;
+}
