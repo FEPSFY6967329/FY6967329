@@ -21,11 +21,11 @@
         <div class="header">
             <img src="media/images/WebBanner.png" alt="Banner">
             <p><b>Critically evaluating online age assurance: child protection or privacy threat?</b></p>
-            <label class="theme-toggle">
-                <input type="checkbox" id="themeToggle">
-                Dark mode
-            </label>
+            <button type="button" id="menuButton" class="menu-button" aria-controls="sidebar" aria-expanded="false">&#9776; Contents</button>
         </div>
+
+        <div class="layout">
+        <main id="content">
 
         <div id="heading"> <!-- Heading -->
             <img src="media/images/WebBanner.png" alt="Banner" width="600" height="150"> <!-- Original: width="1200" height="300"-->
@@ -40,44 +40,6 @@
         </div>
 
         <hr>
-
-        <div id="tableofcontents"> <!-- Table of contents -->
-            <table>
-                <tr>
-                    <th><h3>Table of contents</h3></th>
-                </tr>
-
-                <tr>
-                    <td><a href="#Abs">Article Abstract</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#1">Introduction</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#2">Why online age assurance is being introduced</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#3">Privacy and cybersecurity risks</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#4">Ethical evaluation: can the risks be justified?</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#5">Conclusions</a></td>
-                </tr>
-
-                <tr>
-                    <td><a href="#ref">References</a></td>
-                </tr>
-            </table>
-        </div>
-        
-
 
         <div id="section"> <!-- Abstract (150 words max) -->
             <h3 id="Abs">Abstract</h3>
@@ -236,101 +198,117 @@ Age assurance can only be justified when it is proportionate to the risk, techni
             }
         </script>
         
-        <br>
-        <br>
-        <br>
-        <hr>
+        </main>
 
-        <div id="TimeStamp_WordCount">
-            <!-- //////////////////////////////////////////////////////////////////////////////// -->
-            <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-            <!-- //////////////////////////////////////////////////////////////////////////////// -->
-            <!-- Last commit time display -->
-            <div id="last-updated">Loading last update time...</div>
-            <!-- Verify Button -->
-            <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-                Verify Last Modified Time
-            </button>
-            <script>
-                async function getLastUpdatedTime() {
-                    const username = 'FEPSFY6967329';
-                    const repo = 'FY6967329';
-                
-                    const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-                    try {
-                        const response = await fetch(url, {
-                            method: 'GET',
-                            headers: {
-                                'Accept': 'application/vnd.github.v3+json',
-                            }
-                        });
-                        if (!response.ok) {
-                            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+        <!-- Sidebar - table of contents, reading progression, options -->
+        <aside id="sidebar" aria-label="Sidebar">
+            <button type="button" id="sidebarClose" class="sidebar-close" aria-label="Close sidebar">Close</button>
+
+            <h2 class="sidebar-title">Table of contents</h2>
+
+            <div class="overall">
+                <div class="toc-row">
+                    <span>Progress</span>
+                    <span id="overallPct">0%</span>
+                </div>
+                <div class="bar"><span class="bar-fill" id="overallFill"></span></div>
+            </div>
+
+            <nav aria-label="Table of contents">
+                <ul id="toc">
+                    <li><a href="#Abs"><span class="toc-row"><span>Article Abstract</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#1"><span class="toc-row"><span>Introduction</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#2"><span class="toc-row"><span>Why online age assurance is being introduced</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#3"><span class="toc-row"><span>Privacy and cybersecurity risks</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#4"><span class="toc-row"><span>Ethical evaluation: can the risks be justified?</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#5"><span class="toc-row"><span>Conclusions</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                    <li><a href="#ref"><span class="toc-row"><span>References</span><span class="toc-pct">0%</span></span><span class="bar" aria-hidden="true"><span class="bar-fill"></span></span></a></li>
+                </ul>
+            </nav>
+
+            <details class="options" open>
+                <summary>Options</summary>
+
+                <label class="theme-toggle option-row">
+                    <input type="checkbox" id="themeToggle">
+                    Dark mode
+                </label>
+
+                <!-- Word count (filled in by displayTotalWordCount) -->
+                <p id="totalWordCount" class="option-row"></p>
+
+                <!-- Last update check -->
+                <div id="last-updated" class="option-row">Loading last update time...</div>
+                <button type="button" onclick="verifyLastUpdatedTime()" class="option-button">
+                    Verify Last Modified Time
+                </button>
+            </details>
+        </aside>
+        </div> <!-- /.layout -->
+
+        <div id="sidebarBackdrop" class="backdrop"></div>
+
+        <script>
+            // ---------- Last updated time (GitHub API) ----------
+            async function getLastUpdatedTime() {
+                const username = 'FEPSFY6967329';
+                const repo = 'FY6967329';
+
+                const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+                try {
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/vnd.github.v3+json',
                         }
-                        const commits = await response.json();
-                        if (commits && commits.length > 0) {
-                            const lastCommitDate = new Date(commits[0].commit.committer.date);
-                        
-                            // Displaying the time on load
-                            document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-                        } else {
-                            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-                        }
-                    } catch (error) {
-                        console.error('Error fetching the last updated time:', error);
-                        document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+                    });
+                    if (!response.ok) {
+                        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
                     }
-                }
-                // Function to verify the last update time by re-fetching it from the API
-                async function verifyLastUpdatedTime() {
-                    document.getElementById('last-updated').innerText = 'Verifying...';
-                    await getLastUpdatedTime();
-                    alert("Last modified time has been successfully verified from GitHub API.");
-                }
-                // Initial load to display the time on page load
-                window.onload = getLastUpdatedTime;
-            </script>
+                    const commits = await response.json();
+                    if (commits && commits.length > 0) {
+                        const lastCommitDate = new Date(commits[0].commit.committer.date);
 
+                        // Displaying the time on load
+                        document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                    } else {
+                        document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+                    }
+                } catch (error) {
+                    console.error('Error fetching the last updated time:', error);
+                    document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+                }
+            }
+            // Function to verify the last update time by re-fetching it from the API
+            async function verifyLastUpdatedTime() {
+                document.getElementById('last-updated').innerText = 'Verifying...';
+                await getLastUpdatedTime();
+                alert("Last modified time has been successfully verified from GitHub API.");
+            }
+            // addEventListener (not window.onload =) so several load handlers can coexist
+            window.addEventListener("load", getLastUpdatedTime);
 
-            <!-- //////////////////////////////////////////////////////////////////////////////// -->
-            <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-            <!-- //////////////////////////////////////////////////////////////////////////////// -->
-            <!-- Placeholder for total word count -->
-            <p id="totalWordCount"></p>
-            <hr>
-            <script>
-                // Function to calculate and display word count for a specified section
-                function displayWordCount(sectionId, outputId) {
-                    // Get the text content from the specified section
-                    const text = document.getElementById(sectionId).textContent;
-                    // Split text into words based on spaces and filter out any empty strings
-                    const wordArray = text.trim().split(/\s+/);
-                    // Count the words
-                    const wordCount = wordArray.length;
-                    // Return the word count for summing purposes
-                    return wordCount;
-                }
-                // Function to calculate and display total word count from selected sections
-                function displayTotalWordCount() {
-                    // Calculate word count for each section and accumulate the total
-                    // const IntroductionCount = displayWordCount("Introduction_InText");
-                    // const AnalysisCount = displayWordCount("Analysis_InText");
-                    const AbstractCount = displayWordCount("Abstract");
-                    const IntroductionCount = displayWordCount("Article1");
-                    const WhyCount = displayWordCount("Article2");
-                    const RisksCount = displayWordCount("Article3");
-                    const EvalCount = displayWordCount("Article4");
-                    const ConclusionCount = displayWordCount("Article5");
-                    // Calculate the sum of all selected sections
-                    // const totalWordCount = IntroductionCount + AnalysisCount;
-                    const totalWordCount = AbstractCount + IntroductionCount + WhyCount + RisksCount + EvalCount + ConclusionCount;
-                    // Display the total word count
-                    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-                }
-                // Run the function for specific sections and display total count when the page loads
-                window.onload = displayTotalWordCount;
-            </script>
-        </div>
+            // ---------- Word count ----------
+            // Calculate word count for a specified section
+            function displayWordCount(sectionId) {
+                const text = document.getElementById(sectionId).textContent;
+                const wordArray = text.trim().split(/\s+/);
+                return wordArray.length;
+            }
+            // Calculate and display total word count from selected sections
+            function displayTotalWordCount() {
+                const AbstractCount = displayWordCount("Abstract");
+                const IntroductionCount = displayWordCount("Article1");
+                const WhyCount = displayWordCount("Article2");
+                const RisksCount = displayWordCount("Article3");
+                const EvalCount = displayWordCount("Article4");
+                const ConclusionCount = displayWordCount("Article5");
+                const totalWordCount = AbstractCount + IntroductionCount + WhyCount + RisksCount + EvalCount + ConclusionCount;
+                document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+            }
+            window.addEventListener("load", displayTotalWordCount);
+        </script>
+
         <!-- Light/dark mode toggle -->
         <script>
             var themeToggle = document.getElementById("themeToggle");
@@ -349,6 +327,109 @@ Age assurance can only be justified when it is proportionate to the risk, techni
                     drawChart();
                 }
             });
+        </script>
+
+        <!-- Sidebar: mobile drawer + reading progress -->
+        <script>
+            (function () {
+                var header = document.querySelector(".header");
+                var sidebar = document.getElementById("sidebar");
+                var backdrop = document.getElementById("sidebarBackdrop");
+                var menuButton = document.getElementById("menuButton");
+                var closeButton = document.getElementById("sidebarClose");
+                var overallFill = document.getElementById("overallFill");
+                var overallPct = document.getElementById("overallPct");
+
+                // --- open/close drawer (small screens only) ---
+                function setDrawer(open) {
+                    sidebar.classList.toggle("open", open);
+                    backdrop.classList.toggle("open", open);
+                    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                menuButton.addEventListener("click", function () {
+                    setDrawer(!sidebar.classList.contains("open"));
+                });
+                closeButton.addEventListener("click", function () { setDrawer(false); });
+                backdrop.addEventListener("click", function () { setDrawer(false); });
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") { setDrawer(false); }
+                });
+
+                // --- one entry per table-of-contents link ---
+                var items = Array.prototype.map.call(document.querySelectorAll("#toc a"), function (link) {
+                    var heading = document.getElementById(link.getAttribute("href").slice(1));
+                    return {
+                        link: link,
+                        box: heading.parentElement, // the section <div> holding heading + text
+                        fill: link.querySelector(".bar-fill"),
+                        pct: link.querySelector(".toc-pct")
+                    };
+                });
+                items.forEach(function (item) {
+                    item.link.addEventListener("click", function () { setDrawer(false); });
+                });
+
+                function clamp(n) { return Math.min(1, Math.max(0, n)); }
+
+                var lastHeaderHeight = 0;
+                var queued = false;
+
+                function update() {
+                    queued = false;
+
+                    // keep sidebar offset in step with the (sometimes wrapping) header
+                    var headerHeight = header.offsetHeight;
+                    if (headerHeight !== lastHeaderHeight) {
+                        lastHeaderHeight = headerHeight;
+                        document.documentElement.style.setProperty("--header-h", headerHeight + "px");
+                    }
+
+                    // "reading line" just under the header; progress = how far it has travelled through each section
+                    // The line slides down to the bottom of the window as you reach the end of the page,
+                    // so the last sections can still reach 100%.
+                    var top = headerHeight + 40;
+                    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                    var t = maxScroll > 0 ? clamp(window.scrollY / maxScroll) : 1;
+                    var line = top + t * (window.innerHeight - top);
+                    var current = null;
+
+                    items.forEach(function (item) {
+                        var rect = item.box.getBoundingClientRect();
+                        var p = clamp((line - rect.top) / rect.height);
+                        var percent = Math.round(p * 100);
+                        item.fill.style.width = percent + "%";
+                        item.pct.textContent = percent + "%";
+                        if (rect.top <= line && rect.bottom > line) { current = item; }
+                    });
+
+                    var firstRect = items[0].box.getBoundingClientRect();
+                    var lastRect = items[items.length - 1].box.getBoundingClientRect();
+                    var overall = clamp((line - firstRect.top) / (lastRect.bottom - firstRect.top));
+                    overallFill.style.width = Math.round(overall * 100) + "%";
+                    overallPct.textContent = Math.round(overall * 100) + "%";
+                    if (!current && overall === 1) { current = items[items.length - 1]; }
+
+                    items.forEach(function (item) {
+                        if (item === current) {
+                            item.link.setAttribute("aria-current", "true");
+                        } else {
+                            item.link.removeAttribute("aria-current");
+                        }
+                    });
+                }
+
+                function queueUpdate() {
+                    if (!queued) {
+                        queued = true;
+                        requestAnimationFrame(update);
+                    }
+                }
+
+                window.addEventListener("scroll", queueUpdate, { passive: true });
+                window.addEventListener("resize", queueUpdate);
+                window.addEventListener("load", queueUpdate); // images change layout once loaded
+                update();
+            })();
         </script>
     </body>
 </html>
