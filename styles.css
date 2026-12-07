@@ -467,3 +467,186 @@ html.dark-mode {
 .dark-mode .banner-dark {
     display: inline;
 }
+
+/* sidebar show/hide button (wide screens only) */
+.sidebar-toggle {
+    position: fixed;
+    top: calc(var(--header-h, 59px) + 12px);
+    left: 312px; /* just right of the 300px sidebar */
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222222;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transition: left 0.25s ease;
+}
+
+.sidebar-toggle svg {
+    transition: transform 0.25s ease;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+    left: 12px;
+}
+
+.sidebar-collapsed .sidebar-toggle svg {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 901px) {
+    #sidebar {
+        transition: margin-left 0.25s ease, visibility 0s;
+    }
+
+    .sidebar-collapsed #sidebar {
+        margin-left: -300px; /* slide fully off the left edge */
+        visibility: hidden; /* keeps hidden links out of tab order */
+        transition: margin-left 0.25s ease, visibility 0s linear 0.25s;
+    }
+}
+
+/* on medium widths, leave room so the toggle button never sits on top of text */
+@media (min-width: 901px) and (max-width: 1199px) {
+    #content {
+        padding-left: 56px;
+    }
+}
+
+/* phones/tablets already have the Contents button in the header */
+@media (max-width: 900px) {
+    .sidebar-toggle {
+        display: none;
+    }
+}
+
+/* presentation window button + floating window */
+.presentation-button {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid #0b5cad;
+    border-radius: 8px;
+    background: #0b5cad;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.presentation-window {
+    position: fixed;
+    right: 16px;
+    bottom: 76px; /* sits just above the button */
+    z-index: 1010;
+    display: flex;
+    flex-direction: column;
+    width: 480px;
+    height: 320px;
+    min-width: 240px;
+    min-height: 160px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    resize: both; /* drag the bottom-right corner to resize */
+    overflow: hidden;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #999999;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.presentation-window[hidden] {
+    display: none;
+}
+
+.window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 6px 6px 12px;
+    background: #f1f1f1;
+    border-bottom: 1px solid #cccccc;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+.window-close {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.window-close:hover {
+    background: #dddddd;
+}
+
+.window-body {
+    flex: 1 1 auto;
+    min-height: 0; /* the video will fill this area */
+}
+
+@media (max-width: 600px) {
+    .presentation-window {
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-toggle,
+    .sidebar-toggle svg,
+    #sidebar {
+        transition: none !important;
+    }
+}
+
+/* dark mode: new buttons + window */
+.dark-mode .presentation-button {
+    background: #7ab8ff;
+    border-color: #7ab8ff;
+    color: #121212;
+}
+
+.dark-mode .presentation-window {
+    background: #1a1a1a;
+    color: #e4e4e4;
+    border-color: #555555;
+}
+
+.dark-mode .window-titlebar {
+    background: #2a2a2a;
+    border-bottom-color: #3a3a3a;
+}
+
+.dark-mode .window-close {
+    border-color: transparent;
+    background: transparent;
+}
+
+.dark-mode .window-close:hover {
+    background: #444444;
+}
