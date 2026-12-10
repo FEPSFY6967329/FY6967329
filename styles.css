@@ -653,8 +653,8 @@ html.dark-mode {
 
 .window-body video {
     display: block;
-    width: 25vh;
-    height: 25vh;
     object-fit: contain;
     background: #000000;
+    height: 100%;
+    width: 100%;
 }
