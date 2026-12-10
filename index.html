@@ -86,56 +86,54 @@ These increasing concerns mentioned at the start are substantial, too. Nearly th
 
         <div id="section">
             <h3 id="3">Privacy and cybersecurity risks</h3>
-            <pre id="Article3">There are numerous amounts of dangers and risks that could be named here, but for now, I'll cover the three main ones most people worry about.
+            <pre id="Article3">There are multiple risks that come from online age assurance, but out of all of them, three are most commonly raised.
 
-The first main risk is the unnecessary collection of personal information. Typically, online platforms use vendors to provide them with age verification services. While the platforms only receive an age result, the vendor still processes all the personal information, and has the opportunity to use it maliciously, such as storing it for later use. For example, facial age estimation may result in a company storing an image of your face in a database to train their estimation models on it. Another example might be a company storing the details of your government documents, which is to then be sold off for marketing purposes in order to gain a profit off your personal information.
+The first major risk is the idea of unnecessary data collection. In order to conduct online age assurance, platforms typically outsource checks to third-party vendors. During this, the vendor handles the processing of the scan, be it a facial one or picture of an ID or other document, while the platform only receives back an age result. However, the vendor could very easily keep or even reuse the data they processed. At Spain’s data-protection authority, researchers note that age assurance often requires personal data, building a threat model to identify the privacy risks that come with online age assurance, Jarvie and Renaud (2024) <sup><a href="#ref">[6]</a></sup>. This found that governments push the responsibilities onto service providers, leading to the widespread use of invasive or ineffective checks <sup><a href="#ref">[6]</a></sup>.
 
-This brings us to the second risk, being a security flaw or failure. A data breach involving documents with personally identifiable information or facial information could have far more serious consequences than a case of simply having a password be revealed, primarily because of how biometric characteristics cannot easily be changed. The existence of breaches involving identity-verification vendors serves as a reason for why data collection should be minimized and why strong security controls matter. Centralised databases may also become attractive targets for attackers.
+This also brings us to the second major risk, being data breaches. While this will be discussed further later on in the article, having personal data stored means that it can be breached and made public. See Table 1 below for an example of what a data breach did to those on the social media platform Discord who used their online age assurance vendor.
 
-The third and final risk I'll cover is the loss of anonymity. Users may reasonably want to access information lawfully without platforms learning or tracing their identity. Linking an age check to browsing activity could enable tracking or create opportunities for secondary uses of data. Some concerning examples of "secondary uses" can range from your data being sold for marketing purposes to more severe cases like cyberstalking. Consequently, the question is not simply whether age assurance can identify children, but whether it can do so without creating a new infrastructure for mass surveillance and data exploitation. </pre>
+The third major risk is the loss of digital anonymity. Linking an age assurance check to someone’s browsing activity could easily enable tracking, and stored identity data could be reused for separate purposes, such as being sold to data brokers for marketing, or even being used for cyberstalking. Scaling this up, this very easily risks mass surveillance (where the whole population/whole populations are monitored) and data exploitation (using personal data for profit without explicit consent). Notably, on the day of the implementation of online age assurance checks in the UK, UK sign-ups to Proton VPN rose more than 1,400% above normal levels, evidently indicating users wanted to avoid such checks <sup><a href="#ref">[7]</a></sup>.
+
+<b>Table 1: Key figures on online age assurance</b>
+<table>
+    <tr>
+        <th>Measure</th>
+        <th>Figure</th>
+        <th>Source</th>
+    </tr>
+
+    <tr>
+        <td>11-17 year olds reporting seeing harmful content online</td>
+        <td>Nearly 75%</td>
+        <td><sup><a href="#ref">[8]</a></sup></td>
+    </tr>
+
+    <tr>
+        <td>Discord users whose ID photos were involved in a data breach</td>
+        <td>At least 70,000</td>
+        <td><sup><a href="#ref">[9]</a></sup></td>
+    </tr>
+
+    <tr>
+        <td>Rise in UK Proton VPN sign-ups, 25 July 2025</td>
+        <td>Over 1,400%</td>
+        <td><sup><a href="#ref">[7]</a></sup></td>
+    </tr>
+
+    <tr>
+        <td>Facial age estimation average error, ages 13-17</td>
+        <td>1.1 years</td>
+        <td><sup><a href="#ref">[10]</a></sup></td>
+    </tr>
+</table>
+
+In Table 1 (see above), the final figure was reported by the vendor itself; an average error of 1.1 years means individual estimates can be wrong by more than just a year.
         </div>
 
         <div id="section">
             <h3 id="4">Ethical evaluation: can the risks be justified?</h3>
             <pre id="Article4">The ethicality of age assurance can be assessed through various factors, such as privacy, autonomy, proportionality, fairness and security. The table below provides a framework for applying these principles.
 
-<table>
-    <tr>
-        <th>Ethical Principle</th>
-        <th>Question for evaluation</th>
-        <th>Potential concern</th>
-    </tr>
-
-    <tr>
-        <td>Privacy</td>
-        <td>Is only the necessary information collected?</td>
-        <td>Identity or biometric data may be collected unnecessarily</td>
-    </tr>
-
-    <tr>
-        <td>Autonomy</td>
-        <td>Can users access services lawfully without excessive monitoring?</td>
-        <td>Users may lose anonymity or feel pressed to identify themselves</td>
-    </tr>
-
-    <tr>
-        <td>Proportionality</td>
-        <td>Is the measure appropriate to the risk being addressed?</td>
-        <td>Highly intrusive checks may be used for low-risk content</td>
-    </tr>
-
-    <tr>
-        <td>Fairness</td>
-        <td>Does the system work equally well for different users?</td>
-        <td>Error rates or access barriers may affect groups unequally</td>
-    </tr>
-
-    <tr>
-        <td>Security</td>
-        <td>Does the system introduce additional risks?</td>
-        <td>Breaches, identity theft, secondary data use</td>
-    </tr>
-</table>
 These principles suggest that not all age-assurance methods are ethically equivalent.
 
 While a system that requires a platform to receive a full identification document may act as stronger evidence than declaring your own age, it creates far greater privacy risks, especially when it comes to the risk of being in a data breach.
