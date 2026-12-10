@@ -650,3 +650,11 @@ html.dark-mode {
 .dark-mode .window-close:hover {
     background: #444444;
 }
+
+.window-body video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000000;
+}
