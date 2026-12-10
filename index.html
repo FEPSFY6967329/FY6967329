@@ -75,7 +75,7 @@ This article will comb through online age assurance, along with these risks, and
 
         <div id="section">
             <h3 id="2">Why online age assurance is being introduced</h3>
-            <pre id="Article2">Up until recent times, users have simply been able to state their own age, which is easily exploitable by children. As a result of this, governments wanted stronger evidence. The Online Safety Act 2023 became law on 26 October 2023 <sup><a href="#ref">[2]</a></sup>, with Ofcom (the UK’s communications and online-safety regulator), requiring services that allow harmful content (such as pornography) to use “highly effective” age assurance from 25 July 2025 <sup><a href="#ref">[3]</a></sup>.
+            <pre id="Article2">Up until recent times, users have simply been able to state their own age, which is easily exploitable by children. As a result of this, governments wanted stronger evidence. The Online Safety Act 2023 became law on 26 October 2023 <sup><a href="#ref">[2]</a></sup>, with Ofcom (the UK's communications and online-safety regulator), requiring services that allow harmful content (such as pornography) to use "highly effective" age assurance from 25 July 2025 <sup><a href="#ref">[3]</a></sup>.
 
 Accepted methods include facial age estimation (in which a scan of your face is taken, analysed, then gets categorised into a predicted age bracket), ID scans (where you upload a scan of your government-issued ID), credit card checks (where you upload your credit card details, as only adults may own credit cards), and open banking, however, declaring your own age is not permitted <sup><a href="#ref">[1]</a></sup><sup><a href="#ref">[4]</a></sup>.
 
@@ -88,11 +88,11 @@ These increasing concerns mentioned at the start are substantial, too. Nearly th
             <h3 id="3">Privacy and cybersecurity risks</h3>
             <pre id="Article3">There are multiple risks that come from online age assurance, but out of all of them, three are most commonly raised.
 
-The first major risk is the idea of unnecessary data collection. In order to conduct online age assurance, platforms typically outsource checks to third-party vendors. During this, the vendor handles the processing of the scan, be it a facial one or picture of an ID or other document, while the platform only receives back an age result. However, the vendor could very easily keep or even reuse the data they processed. At Spain’s data-protection authority, researchers note that age assurance often requires personal data, building a threat model to identify the privacy risks that come with online age assurance, Jarvie and Renaud (2024) <sup><a href="#ref">[6]</a></sup>. This found that governments push the responsibilities onto service providers, leading to the widespread use of invasive or ineffective checks <sup><a href="#ref">[6]</a></sup>.
+The first major risk is the idea of unnecessary data collection. In order to conduct online age assurance, platforms typically outsource checks to third-party vendors. During this, the vendor handles the processing of the scan, be it a facial one or picture of an ID or other document, while the platform only receives back an age result. However, the vendor could very easily keep or even reuse the data they processed. At Spain's data-protection authority, researchers note that age assurance often requires personal data, building a threat model to identify the privacy risks that come with online age assurance, Jarvie and Renaud (2024) <sup><a href="#ref">[6]</a></sup>. This found that governments push the responsibilities onto service providers, leading to the widespread use of invasive or ineffective checks <sup><a href="#ref">[6]</a></sup>.
 
 This also brings us to the second major risk, being data breaches. While this will be discussed further later on in the article, having personal data stored means that it can be breached and made public. See Table 1 below for an example of what a data breach did to those on the social media platform Discord who used their online age assurance vendor.
 
-The third major risk is the loss of digital anonymity. Linking an age assurance check to someone’s browsing activity could easily enable tracking, and stored identity data could be reused for separate purposes, such as being sold to data brokers for marketing, or even being used for cyberstalking. Scaling this up, this very easily risks mass surveillance (where the whole population/whole populations are monitored) and data exploitation (using personal data for profit without explicit consent). Notably, on the day of the implementation of online age assurance checks in the UK, UK sign-ups to Proton VPN rose more than 1,400% above normal levels, evidently indicating users wanted to avoid such checks <sup><a href="#ref">[7]</a></sup>.
+The third major risk is the loss of digital anonymity. Linking an age assurance check to someone's browsing activity could easily enable tracking, and stored identity data could be reused for separate purposes, such as being sold to data brokers for marketing, or even being used for cyberstalking. Scaling this up, this very easily risks mass surveillance (where the whole population/whole populations are monitored) and data exploitation (using personal data for profit without explicit consent). Notably, on the day of the implementation of online age assurance checks in the UK, UK sign-ups to Proton VPN rose more than 1,400% above normal levels, evidently indicating users wanted to avoid such checks <sup><a href="#ref">[7]</a></sup>.
 
 <b>Table 1: Key figures on online age assurance</b>
 <table>
@@ -132,16 +132,19 @@ In Table 1 (see above), the final figure was reported by the vendor itself; an a
 
         <div id="section">
             <h3 id="4">Ethical evaluation: can the risks be justified?</h3>
-            <pre id="Article4">The ethicality of age assurance can be assessed through various factors, such as privacy, autonomy, proportionality, fairness and security. The table below provides a framework for applying these principles.
+            <pre id="Article4">Online age assurance can be assessed by comparing it with five key principles.
 
-These principles suggest that not all age-assurance methods are ethically equivalent.
+The first, privacy, questions whether only the bare minimum information required is collected, which a full scan of one's ID, for example, doesn't meet.
+The second, autonomy, asks whether users can access lawful services without excessive monitoring.
+The third, proportionality, actually comes from the ICO, who expects the method to match the risk <sup><a href="#ref">[5]</a></sup>.
+The fourth, fairness, questions whether the error rates of the model processing a scan differ too vastly. For example, Yoti, a vendor responsible for such online age assurance methods, reported from their own data that, on average, errors in their predictive models for facial scans occur when comparing genders and skin tones <sup><a href="#ref">[10]</a></sup>.
+Finally, the fifth, security, questions whether the data captured is stored or not, and if for whatever reason it is, whether it's secure enough to not be involved in a major data breach.
 
-While a system that requires a platform to receive a full identification document may act as stronger evidence than declaring your own age, it creates far greater privacy risks, especially when it comes to the risk of being in a data breach.
 
-Compared to this, an alternative system could allow a trusted provider to confirm that a user is over a particular age without giving away their identity or exact date of birth, and while it may not remove every risk (because providers must still be trusted and systems must be secure), it better reflects the ethical practices of minimizing data retention. 
+With these principles in mind, not all methods can be concluded as being ethically equivalent. Handing over your entire ID, for example, does give stronger evidence, but at the cost of posing a far greater risk towards being in a data breach.
 
-With this, we can see that age assurance is most defensible when it's targeted, evaluated, accessible and designed to reveal no more information than necessary.</pre>
-        </div>
+A privacy-preserving alternative is a zero-knowledge proof. This lets a person prove a fact, such as being over the age of 18, without revealing anything else <sup><a href="#ref">[11]</a></sup>. Even this, however, is not perfect; the ICO notes that the result could still be considered as personally identifiable information, and the Electronic Frontier Foundation argues no method is simultaneously private, accurate, and universal <sup><a href="#ref">[12]</a></sup>. 
+</div>
 
         <div id="section">
             <h3 id="5">Conclusions</h3>
@@ -168,44 +171,6 @@ Age assurance can only be justified when it is proportionate to the risk, techni
 Soon.
         </div>
 
-
-
-        <hr>
-
-
-        <h3>Content below this point is not a part of the above article (excluding timestamp & word count) and will be removed at a later date.</h3>
-
-        <div id="chart_div"></div>
-        <script type="text/javascript">
-            google.charts.load("current", { "packages" : ["corechart"]});
-            google.charts.setOnLoadCallback(drawChart);
-
-            function drawChart() {
-                var data = google.visualization.arrayToDataTable([
-                    ["Task", "Hours per Day"],
-                    ["Work", 8],
-                    ["Sleep", 8],
-                    ["Eat", 2],
-                    ["Study", 4],
-                    ["Exercise", 2]
-                ]);
-
-                var options = {
-                    title: "Lab H3 LO 3.2 Steps 1-5"
-                }
-
-                // Match chart colours to the current theme
-                if (document.documentElement.classList.contains("dark-mode")) {
-                    options.backgroundColor = "#121212";
-                    options.titleTextStyle = { color: "#e4e4e4" };
-                    options.legend = { textStyle: { color: "#e4e4e4" } };
-                }
-
-                var chart = new google.visualization.PieChart(document.getElementById("chart_div"));
-                chart.draw(data, options)
-            }
-        </script>
-        
         </main>
 
         <!-- Sidebar - table of contents, reading progression, options -->
