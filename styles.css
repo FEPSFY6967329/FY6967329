@@ -651,6 +651,7 @@ html.dark-mode {
     background: #444444;
 }
 
+/*
 .window-body video {
     display: block;
     object-fit: contain;
@@ -658,3 +659,4 @@ html.dark-mode {
     height: -webkit-fill-available;
     width: -webkit-fill-available;
 }
+*/
